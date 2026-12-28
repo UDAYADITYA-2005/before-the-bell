@@ -1,0 +1,14 @@
+{
+  "product": "NIFTYBEES.NS",
+  "uses_prices_up_to": "2026-12-24",
+  "last_close": 288.53,
+  "share_invested_now": 0.0,
+  "decision": "STAY OUT",
+  "net_votes": 1,
+  "reason": "STAY OUT: 3 for, 2 against. For: trend (price 5.7% above its 200-day average); momentum (+8.4% over six months); fear (volatility index higher than 31% of the past year). Against: world (S&P 500 2.4% below its 100-day average); contagion (100% of country markets below their 200-day average).",
+  "order_for_next_close": "no order",
+  "settings": "b4e70c85179ebc38",
+  "settles_at": "2026-12-28T15:30:00+05:30",
+  "written_at": "2026-12-28T06:14:45+00:00",
+  "sha256": "62d8a5e67b9285273d8685ced21dacbc1c80afd6a48af5b2d8b236d61da297ce"
+}
