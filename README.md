@@ -1,8 +1,55 @@
 # Before the Bell
 
-*Draft for the report-builder. Keep the setup section working at all times.*
+**Our main claim failed.** We said five factors could work like crash insurance for NIFTY 50 money: give up a little return, and fall less. In the unseen years, 2024 to 24 December 2026, our rules fell 7.9% at worst. Holding the same average amount with no timing ("equal exposure") fell only 5.9%. Our rules also earned 2.5 points a year less. We paid for insurance and got a larger fall.
 
-Five factors decide when NIFTY 50 money should hide. We measure what hiding costs and what it saves.
+Before opening those years, [our rules](RULES.md) said a larger fall would mean the claim fails.
+
+## Results
+
+| | Training, 2012 to 2021 | Check, 2022 to 2023 | **Unseen, 2024 to 24 Dec 2026** |
+|---|---|---|---|
+| Yearly return, our rules | 9.7% | 4.7% | **3.6%** |
+| Yearly return, equal exposure | 10.4% | 8.5% | **6.1%** |
+| Yearly return, hold everything | 14.8% | 12.2% | **6.3%** |
+| Worst fall, our rules | 8.2% | 8.8% | **7.9%** |
+| Worst fall, equal exposure | 19.5% | 5.6% | **5.9%** |
+| Yearly cost against equal exposure, in points | 0.7 | 3.8 | **2.5** |
+| Finished trades | 30 | 7 | **8** |
+| Win rate | 50% | 14% | **50%** |
+
+The check years failed the same way. Only training looked good, and planning had already used those years. In the unseen years we also earned less than the 5.5% a year we assume for cash.
+
+Trading costs apply to our rules only, which slightly favours the rivals.
+
+**Profit by year, our rules**
+
+| 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 |
+|---|---|---|---|---|---|---|---|
+| 6.6% | 0.1% | 22.7% | 1.5% | 2.6% | 21.0% | 0.8% | 6.6% |
+
+| 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026, to 24 Dec |
+|---|---|---|---|---|---|---|
+| 19.1% | 20.1% | −3.7% | 13.7% | 7.5% | 6.5% | −2.9% |
+
+**Against our target and limits**
+
+| | Training | Check | Unseen |
+|---|---|---|---|
+| Months that reached the 0.75% target | 50 of 120 | 8 of 24 | 10 of 36 |
+| Worst trade, against a 4% limit | 4.2%, broken | 4.5%, broken | 5.0%, broken |
+| Worst fall, against a 15% limit | 8.2%, held | 8.8%, held | 7.9%, held |
+
+## Before you trust this
+
+- About a dozen earlier versions were tested on 2012 to 2022 during planning. Only 2024 onward is fresh evidence.
+- We had read other entries' results for 2025 and 2026 before freezing the rules.
+- In other countries, to 2023, the rules lost less than equal exposure in 61 of 67 crash cells. Crashes hit countries together, so that is about 7 events, not 67. Over all years, Mexico and Japan fell further with our rules.
+- The 15% limit restarts after each hit, so the full fall can be larger than 15%.
+- We decide at one close and trade at the next. Prices can move in between, so a loss can pass its limit.
+
+## The sealed decision
+
+On 28 December 2026, at 06:14:45 UTC, we sealed one decision: **STAY OUT**, no order. It settles at that day's 15:30 IST close. It was not settled when we wrote this. One day proves nothing about skill. See [the sealed file](sealed/after_2026-12-24.json).
 
 ## Run it
 
