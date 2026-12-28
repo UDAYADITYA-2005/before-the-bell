@@ -17,9 +17,20 @@ Before opening those years, [our rules](RULES.md) said a larger fall would mean 
 | Finished trades | 30 | 7 | **8** |
 | Win rate | 50% | 14% | **50%** |
 
-The check years failed the same way. Only training looked good, and planning had already used those years. In the unseen years we also earned less than the 5.5% a year we assume for cash.
+The check years failed the same way. Only training looked good, and planning had already used those years. Even there, most of the gap came from 2020: from 2012 to 2019 our worst fall was 8.2%, against 8.9% for equal exposure. In the unseen years we also earned less than the 5.5% a year we assume for cash.
 
 Trading costs apply to our rules only, which slightly favours the rivals.
+
+**Why it failed**
+
+We found this afterwards, by looking at the two big falls in the unseen years. It explains the result, but it doesn't test anything.
+
+| | Market | Equal exposure | Our rules |
+|---|---|---|---|
+| 27 Sep 2024 to 6 Jan 2025 | −9.4% | −3.3% | **−7.9%** |
+| 2 Jan to 30 Mar 2026 | −14.8% | −5.9% | **−2.9%** |
+
+In the first fall, we sold and rebought twice while the market kept sliding. In the second, the rules did help.
 
 **Profit by year, our rules**
 
@@ -39,17 +50,21 @@ Trading costs apply to our rules only, which slightly favours the rivals.
 | Worst trade, against a 4% limit | 4.2%, broken | 4.5%, broken | 5.0%, broken |
 | Worst fall, against a 15% limit | 8.2%, held | 8.8%, held | 7.9%, held |
 
+The 4% trade limit was a design mistake. We sized positions so that a 6% fall would cost 4%, which left no room for the one-day delay before we sell. The fix is smaller positions. We didn't make it, because that would be changing a rule after seeing results.
+
 ## Before you trust this
 
 - About a dozen earlier versions were tested on 2012 to 2022 during planning. Only 2024 onward is fresh evidence.
 - We had read other entries' results for 2025 and 2026 before freezing the rules.
-- In other countries, to 2023, the rules lost less than equal exposure in 61 of 67 crash cells. Crashes hit countries together, so that is about 7 events, not 67. Over all years, Mexico and Japan fell further with our rules.
+- In other countries, to 2023, the rules lost less than equal exposure on average in all 7 crashes, when we needed 4. They lost less in 61 of 67 crash cells. Crashes hit countries together, so that is about 7 events, not 67. Over all years, Mexico and Japan fell further with our rules.
 - The 15% limit restarts after each hit, so the full fall can be larger than 15%.
 - We decide at one close and trade at the next. Prices can move in between, so a loss can pass its limit.
 
 ## The sealed decision
 
-On 28 December 2026, at 06:14:45 UTC, we sealed one decision: **STAY OUT**, no order. It settles at that day's 15:30 IST close. It was not settled when we wrote this. One day proves nothing about skill. See [the sealed file](sealed/after_2026-12-24.json).
+On 28 December 2026, at 06:14:45 UTC, we sealed one decision: **STAY OUT**, no order. It settles at that day's 15:30 IST close. It was not settled when we wrote this. One day proves nothing about skill.
+
+`data/raw` also holds a 28 December price. We downloaded it during market hours, before the seal, so it isn't a closing price. The seal doesn't use it: its prices stop at 24 December. See [the sealed file](sealed/after_2026-12-24.json).
 
 ## Run it
 
