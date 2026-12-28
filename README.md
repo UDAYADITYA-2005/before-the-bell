@@ -62,7 +62,7 @@ The 4% trade limit was a design mistake. We sized positions so that a 6% fall wo
 
 ## The sealed decision
 
-On 28 December 2026, at 06:14:45 UTC, we sealed one decision: **STAY OUT**, no order. It settles at that day's 15:30 IST close. It was not settled when we wrote this. One day proves nothing about skill.
+On 28 December 2026, at 06:14:45 UTC, we sealed one decision: **STAY OUT**, no order. It settled at that day's 15:30 IST close. The fund rose 0.14%, from 288.53 to 288.94. Our account didn't change, because we held nothing. One day proves nothing about skill.
 
 `data/raw` also holds a 28 December price. We downloaded it during market hours, before the seal, so it isn't a closing price. The seal doesn't use it: its prices stop at 24 December. See [the sealed file](sealed/after_2026-12-24.json).
 

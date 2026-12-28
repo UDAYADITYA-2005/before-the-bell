@@ -10,5 +10,11 @@
   "settings": "b4e70c85179ebc38",
   "settles_at": "2026-12-28T15:30:00+05:30",
   "written_at": "2026-12-28T06:14:45+00:00",
-  "sha256": "62d8a5e67b9285273d8685ced21dacbc1c80afd6a48af5b2d8b236d61da297ce"
+  "sha256": "62d8a5e67b9285273d8685ced21dacbc1c80afd6a48af5b2d8b236d61da297ce",
+  "outcome": {
+    "day": "2026-12-28",
+    "close": 288.94000244140625,
+    "market_move": 0.0014210045451297226,
+    "effect_on_account": 0.0
+  }
 }
