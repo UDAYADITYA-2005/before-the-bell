@@ -24,7 +24,7 @@ import pandas as pd
 
 from btb import evidence, metrics
 from btb.config import config_hash, load_config
-from btb.data import fetch_all, load_countries, load_market, quality_report
+from btb.data import fetch_all, load_countries, load_market, price_corrections, quality_report
 from btb.engine import run_backtest
 from btb.factors import compute_signals
 from btb.seal import make_seal, settle
@@ -45,7 +45,7 @@ def backtest(split: str) -> None:
     result = run_backtest(market, compute_signals(market, cfg), cfg, start, end)
     equal, hold = evidence.equal_exposure(market, result, cfg), evidence.hold_everything(market, result, cfg)
     out = {
-        "split": split, "settings": config_hash(cfg),
+        "split": split, "settings": config_hash(cfg), "prices_corrected": price_corrections(cfg, unlock=split == "unseen"),
         "rules": metrics.summary(result.equity, cfg), "equal": metrics.summary(equal, cfg), "hold": metrics.summary(hold, cfg),
         "insurance": evidence.insurance_price(market, result, cfg), "trades": metrics.trade_stats(result),
         "targets": metrics.against_targets(result, cfg), "events": result.events,

@@ -78,7 +78,9 @@ Decide after the close of day *t*. Trade at the close of day *t + 1*.
 - `fetch_all(cfg) -> dict` saves one CSV per series in `data/raw/` (columns `date,value`, adjusted closes) and writes `data/manifest.json` with row counts, dates and fingerprints.
 - `load_market(cfg, unlock=False) -> Market` cuts every series at the end of the check years. With `unlock=True` it stops at the end of the unseen years.
 - `load_countries(cfg) -> dict[str, Market]` gives one Market per country fund, with `^VIX` as fear, cut at the end of the check years.
-- `quality_report(cfg) -> dict` compares the fund's daily moves with the index and counts days more than 5 points apart.
+- `quality_report(cfg) -> dict` compares the repaired fund's daily moves with the index, counts days more than 5 points apart and lists every corrected price.
+- `repair_fund(fund, index, cfg) -> (Series, list[str])` applies one price rule to every year. It compares each day's fund / index ratio with the median of the last `window` good ratios, using earlier days only. A close within `limit` is kept. A close that fits after multiplying by 10 or 0.1 is rescaled. Any other close is dropped. A day with no index value to compare is kept as it is. More than `max_dropped` drops raises `ValueError`. Settings are in `data.price_check`: 20 days, 10% and 5.
+- `price_corrections(cfg, unlock=False) -> list[str]` lists every close that was rescaled or dropped, so each backtest result can show them. `load_market` returns the repaired fund; `data/raw/` stays as downloaded.
 - File names: `product`, `index`, `fear`, `world`, `country_fear`, and `country_<Name>` with spaces as underscores. The folder is the module constant `RAW`.
 
 ### 4.3 `btb/factors.py`

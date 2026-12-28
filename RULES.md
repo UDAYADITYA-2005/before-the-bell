@@ -30,6 +30,18 @@ The smaller of these two, fixed when we enter:
 
 **Why 4% and not the usual 1%?** This is one fund holding 50 companies, not one share. Risking 1% leaves most of the money in cash, and then no target is reachable.
 
+## Bad prices
+
+The fund copies the NIFTY 50, so its price divided by the index barely moves. One rule checks every close, in every year:
+
+- Compare today's fund / index ratio with the middle value of the last 20 good days. Only earlier days are used.
+- Within 10%: keep the price.
+- Within 10% after multiplying or dividing by 10: the decimal point slipped, so rescale it.
+- Anything else: drop that day's price.
+- If more than 5 prices are dropped, stop. The download itself is broken.
+
+The downloaded files are never changed, and every correction is listed in the results. The limit is 10% because a real price was 6.7% away on 18 March 2020. We set this rule after the first data check found bad prices, and before the first `train` run.
+
 ## Years
 
 | | Years | Used for |

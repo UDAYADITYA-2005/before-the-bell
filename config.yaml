@@ -12,6 +12,7 @@ data:
   world: ^GSPC
   countries: {Japan: EWJ, Germany: EWG, UK: EWU, Australia: EWA, Canada: EWC, Hong Kong: EWH, Mexico: EWW, Brazil: EWZ, South Korea: EWY, Taiwan: EWT}
   countries_start: "1996-04-01"
+  price_check: {window: 20, limit: 0.10, max_dropped: 5}   # a close over 10% away from its usual share of the index is bad. Real gaps reached 6.7% in March 2020
 
 splits:                       # decided before any result was seen
   train:  ["2012-01-01", "2021-12-31"]
