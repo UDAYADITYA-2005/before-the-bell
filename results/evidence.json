@@ -1,7 +1,7 @@
 {
   "insurance": {
     "average_invested": 0.4873447966145837,
-    "yearly_cost": 0.011267920464909542,
+    "yearly_cost": 0.011002360903083597,
     "worst_fall_rules": -0.0924335920458067,
     "worst_fall_equal": -0.1899822674310392,
     "fall_avoided": 0.09754867538523249
@@ -15,8 +15,8 @@
   "drop_one": [
     {
       "factor": "trend",
-      "return_with": 0.0924052819248995,
-      "return_without": 0.08612672184224435,
+      "return_with": 0.09032240638507094,
+      "return_without": 0.08419075618955896,
       "fall_with": -0.0924335920458067,
       "fall_without": -0.11171852289368811,
       "gap_low": -0.013330435733753384,
@@ -25,8 +25,8 @@
     },
     {
       "factor": "momentum",
-      "return_with": 0.0924052819248995,
-      "return_without": 0.07795728454937989,
+      "return_with": 0.09032240638507094,
+      "return_without": 0.07621132614095294,
       "fall_with": -0.0924335920458067,
       "fall_without": -0.10836505359980941,
       "gap_low": -0.007047196797375531,
@@ -35,8 +35,8 @@
     },
     {
       "factor": "fear",
-      "return_with": 0.0924052819248995,
-      "return_without": 0.07759715504475095,
+      "return_with": 0.09032240638507094,
+      "return_without": 0.07585954265734407,
       "fall_with": -0.0924335920458067,
       "fall_without": -0.11746550585494575,
       "gap_low": -0.0014105658872426183,
@@ -45,8 +45,8 @@
     },
     {
       "factor": "world",
-      "return_with": 0.0924052819248995,
-      "return_without": 0.09096307258479341,
+      "return_with": 0.09032240638507094,
+      "return_without": 0.08891401029358481,
       "fall_with": -0.0924335920458067,
       "fall_without": -0.09752861862326101,
       "gap_low": -0.016024959194506323,
@@ -55,8 +55,8 @@
     },
     {
       "factor": "contagion",
-      "return_with": 0.0924052819248995,
-      "return_without": 0.08936272554329272,
+      "return_with": 0.09032240638507094,
+      "return_without": 0.08735113704878139,
       "fall_with": -0.0924335920458067,
       "fall_without": -0.10787687905506438,
       "gap_low": -0.010210457473047546,
@@ -67,36 +67,82 @@
   "costs": [
     {
       "cost_per_side": 0.0,
-      "yearly_return": 0.09700313199229704,
+      "yearly_return": 0.09481219000437147,
       "worst_fall": -0.08456778384160712
     },
     {
       "cost_per_side": 0.0005,
-      "yearly_return": 0.09470341302882823,
+      "yearly_return": 0.09256657382597777,
       "worst_fall": -0.08850902828778318
     },
     {
       "cost_per_side": 0.001,
-      "yearly_return": 0.0924052819248995,
+      "yearly_return": 0.09032240638507094,
       "worst_fall": -0.0924335920458067
     },
     {
       "cost_per_side": 0.002,
-      "yearly_return": 0.08783019677890591,
+      "yearly_return": 0.08585444757379368,
       "worst_fall": -0.10022195123673505
     },
     {
       "cost_per_side": 0.003,
-      "yearly_return": 0.08327562427690016,
+      "yearly_return": 0.0814061180398864,
       "worst_fall": -0.1079398119093602
     }
   ],
-  "deflated_sharpe": {
-    "trials": 1,
-    "sharpe": 0.4949795964732292,
-    "sharpe_from_luck": 0.0,
-    "chance_real": 0.9548829944421835
-  },
+  "country_falls": [
+    {
+      "country": "Japan",
+      "rules": -0.22048419704154876,
+      "equal": -0.2060295092200376
+    },
+    {
+      "country": "Germany",
+      "rules": -0.20824483440673847,
+      "equal": -0.2700797919870843
+    },
+    {
+      "country": "UK",
+      "rules": -0.21910132114691105,
+      "equal": -0.26729216418570567
+    },
+    {
+      "country": "Australia",
+      "rules": -0.19375692159937918,
+      "equal": -0.2848634456007807
+    },
+    {
+      "country": "Canada",
+      "rules": -0.13911735792982882,
+      "equal": -0.28327223929081025
+    },
+    {
+      "country": "Hong Kong",
+      "rules": -0.16792873949504128,
+      "equal": -0.2674520354440596
+    },
+    {
+      "country": "Mexico",
+      "rules": -0.333708515124684,
+      "equal": -0.2256637434769413
+    },
+    {
+      "country": "Brazil",
+      "rules": -0.20461144484206006,
+      "equal": -0.23089789582728293
+    },
+    {
+      "country": "South Korea",
+      "rules": -0.1833700749379641,
+      "equal": -0.2953719710607925
+    },
+    {
+      "country": "Taiwan",
+      "rules": -0.17673866539126248,
+      "equal": -0.26371414603698395
+    }
+  ],
   "crash_cells": 67,
   "crash_cells_saved": 61,
   "crash_average_saved": 0.07395487692920194
