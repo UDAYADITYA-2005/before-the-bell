@@ -28,6 +28,8 @@ The smaller of these two, fixed when we enter:
 | Total loss | Sell if the account is 15% below its highest point, then stay out for 20 trading days |
 | Monthly target | 0.75% |
 
+**The 15% limit restarts.** When it is hit, the highest point is reset to the account's value that day, and the 20-day break begins. After the break, the limit counts from that lower value. So several hits in a row can add up to a full fall larger than 15%. Without the restart, the account could stay out for ever.
+
 **Why 4% and not the usual 1%?** This is one fund holding 50 companies, not one share. Risking 1% leaves most of the money in cash, and then no target is reachable.
 
 ## Bad prices

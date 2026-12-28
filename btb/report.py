@@ -20,7 +20,7 @@ def build_report(results_dir: str | Path) -> Path:
     evidence = _json(folder / "evidence.json") if (folder / "evidence.json").exists() else None
     parts = [_headline(splits), _accounts(folder, splits), _scoreboard(splits), _years(splits), _decisions(folder, splits)]
     if evidence:
-        parts += [_factors(evidence), _crashes(folder), _doubts(evidence)]
+        parts += [_factors(evidence), _crashes(folder, evidence), _doubts(evidence)]
     parts += [_seal(folder.parent / "sealed"), _limits()]
     page = PAGE.replace("{{body}}", "\n".join(p for p in parts if p))
     path = folder / "report.html"
@@ -77,7 +77,7 @@ def _scoreboard(splits: dict) -> str:
     ]
     body = "".join(f"<tr><th>{name}</th>" + "".join(f"<td>{get(r)}</td>" for r in splits.values()) + "</tr>" for name, get in rows)
     head = "".join(f"<th>{NAMES[s]} {r['rules']['start'][:4]}–{r['rules']['end'][2:4]}</th>" for s, r in splits.items())
-    return _section("Results against our targets", f"<div class=scroll><table><tr><th></th>{head}</tr>{body}</table></div><p class=note>All results include trading costs.</p>")
+    return _section("Results against our targets", f"<div class=scroll><table><tr><th></th>{head}</tr>{body}</table></div><p class=note>Trading costs apply to our rules only. Equal exposure and hold everything pay none, which slightly favours them.</p>")
 
 
 def _years(splits: dict) -> str:
@@ -109,7 +109,7 @@ def _factors(e: dict) -> str:
                     f"<th class=num>Likely range</th><th class=num>Largest drawdown</th></tr>{rows}</table></div>")
 
 
-def _crashes(folder: Path) -> str:
+def _crashes(folder: Path, e: dict) -> str:
     path = folder / "crash_grid.csv"
     if not path.exists():
         return ""
@@ -124,13 +124,19 @@ def _crashes(folder: Path) -> str:
     average = "".join(f"<td class=num><b>{_points(v, 0)}</b></td>" for v in table.mean())
     head = "".join(f"<th>{c}</th>" for c in table.columns)
     return _section("The same rules in ten other countries", f"<p>Points saved in each crash against equal exposure. Blue means the rules lost less. They saved money in {int((g.saved > 0).sum())} of {len(g)} cases.</p>"
-                    f"<div class=scroll><table class=grid><tr><th></th>{head}</tr>{rows}<tr><th>Average</th>{average}</tr></table></div><p class=note>Crashes hit countries together, so this is closer to {table.shape[1]} tests than {len(g)}.</p>")
+                    f"<div class=scroll><table class=grid><tr><th></th>{head}</tr>{rows}<tr><th>Average</th>{average}</tr></table></div><p>Crashes hit countries together, so this is about {table.shape[1]} events, not {len(g)}.{_worse_countries(e)}</p>")
+
+
+def _worse_countries(e: dict) -> str:
+    """The crash table shows crashes only, so name the countries where the whole history was worse."""
+    worse = [f"{escape(c['country'])} ({_pct(c['rules'])} against {_pct(c['equal'])})" for c in e["country_falls"] if c["rules"] < c["equal"]]
+    return f" The table covers crashes only. Over all years to 2023, the rules fell further than equal exposure in {' and '.join(worse)}." if worse else ""
 
 
 def _doubts(e: dict) -> str:
     luck = e["luck"]
     costs = "".join(f"<tr><th>{c['cost_per_side'] * 100:.2f}% a side</th><td class=num>{_pct(c['yearly_return'])}</td><td class=num>{_pct(c['worst_fall'])}</td></tr>" for c in e["costs"])
-    return _section("Is it luck?", f"<p>We slid our own positions to {luck['runs']:,} random dates. Ours had a smaller drawdown than {_pct(luck['worst_fall_beats'], 0)} of them, and a better return than {_pct(luck['return_beats'], 0)}.</p>"
+    return _section("Is it luck?", f"<p>We slid our own positions in time by {luck['runs']:,} random shifts, some of them repeated. Ours had a smaller drawdown than {_pct(luck['worst_fall_beats'], 0)} of them, and a better return than {_pct(luck['return_beats'], 0)}.</p>"
                     "<p>We tried about a dozen versions of the rules in planning, on 2012 to 2022 prices. Good results in those years may be partly luck. Only 2024 onward is fresh evidence.</p>"
                     f"<h3>If trading costs were different</h3><table><tr><th>Trading costs</th><th class=num>Return a year</th><th class=num>Largest drawdown</th></tr>{costs}</table>")
 
@@ -147,6 +153,7 @@ def _seal(folder: Path) -> str:
 
 def _limits() -> str:
     return _section("Limits", "<ul><li>The rules decide from closing prices and trade one day later, so a fast crash can pass a loss limit before we are out.</li>"
+                    "<li>The 15% total loss limit restarts. When it is hit, the highest point is reset to the account's value that day, and we stay out for 20 trading days. After that the limit counts from the lower value, so the full fall can be larger than 15%.</li>"
                     "<li>Real funds cost more to trade in a panic than the flat cost we assume.</li><li>We had read other entries' results for 2025 and 2026 before we froze the rules.</li>"
                     "<li>We left out machine learning and short selling.</li></ul><p class=note>Simulated money only. Not investment advice.</p>")
 

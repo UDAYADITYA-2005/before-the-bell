@@ -27,9 +27,11 @@ from btb.config import config_hash, load_config
 from btb.data import fetch_all, load_countries, load_market, price_corrections, quality_report
 from btb.engine import run_backtest
 from btb.factors import compute_signals
-from btb.seal import make_seal, settle
+from btb.seal import first_close_after, has_settled, make_seal, settle
 
 RESULTS, SEALED = Path("results"), Path("sealed")
+FROZEN = ["config.yaml", "btb/factors.py", "btb/decide.py", "btb/engine.py", "btb/data.py", "btb/metrics.py", "btb/evidence.py",
+          "btb/contracts.py", "btb/config.py", "data/raw"]      # everything that can change a result
 
 
 def fetch() -> None:
@@ -67,18 +69,20 @@ def run_evidence() -> None:
     cfg = load_config()
     market, start, end = load_market(cfg), cfg["splits"]["train"][0], cfg["splits"]["check"][1]
     result = run_backtest(market, compute_signals(market, cfg), cfg, start, end)
-    grid = evidence.crash_grid(load_countries(cfg), cfg)
+    countries = load_countries(cfg)
+    grid = evidence.crash_grid(countries, cfg)
     grid.to_csv(RESULTS / "crash_grid.csv", index=False)
     out = {
         "insurance": evidence.insurance_price(market, result, cfg), "luck": evidence.luck_test(market, result, cfg),
         "drop_one": evidence.drop_one(market, cfg, start, end).to_dict("records"),
         "costs": evidence.cost_stress(market, cfg, start, end).to_dict("records"),
-        "deflated_sharpe": evidence.deflated_sharpe(result.equity, _trial_sharpes(), cfg),
+        "country_falls": evidence.country_falls(countries, cfg).to_dict("records"),
         "crash_cells": len(grid), "crash_cells_saved": int((grid.saved > 0).sum()), "crash_average_saved": float(grid.saved.mean()),
     }
     _write_json(RESULTS / "evidence.json", out)
     _show("evidence", {k: v for k, v in out.items() if not isinstance(v, list)})
     print(pd.DataFrame(out["drop_one"]).round(3).to_string(index=False))
+    print(pd.DataFrame(out["country_falls"]).round(3).to_string(index=False))
     print(grid.pivot(index="country", columns="crash", values="saved").round(3).to_string())
 
 
@@ -86,45 +90,63 @@ def require_frozen_rules() -> None:
     """Anything that reads the unseen years must pass this first."""
     if _git("rev-parse", "--verify", "rules-frozen").returncode:
         sys.exit("Stop: commit your rules, then run `git tag rules-frozen`. The unseen years open only after that.")
-    if _git("diff", "--quiet", "rules-frozen", "--", "config.yaml", "btb/factors.py", "btb/decide.py", "btb/engine.py").returncode:
-        sys.exit("Stop: the rules changed after the tag. Restore them, or say openly in the report that you changed them.")
+    if _git("diff", "--quiet", "rules-frozen", "--", *FROZEN).returncode:
+        sys.exit("Stop: the rules or prices changed after the tag. Restore them, or say openly in the report that you changed them.")
 
 
 def final() -> None:
     """The unseen years. Counts every opening."""
     require_frozen_rules()
+    count = _log_opening("final")
+    backtest("unseen")
+    print(f"\nThe unseen years have now been opened {count} time(s).")
+
+
+def _log_opening(command: str) -> int:
+    """Write down each opening before it happens, so a crash can't hide one."""
     log = RESULTS / "unseen_log.json"
     openings = json.loads(log.read_text()) if log.exists() else []
-    openings.append({"opened_at": _now(), "commit": _git("rev-parse", "HEAD").stdout.strip()})
+    openings.append({"opened_at": _now(), "command": command, "commit": _git("rev-parse", "HEAD").stdout.strip()})
     _write_json(log, openings)
-    backtest("unseen")
-    print(f"\nThe unseen years have now been opened {len(openings)} time(s).")
+    return len(openings)
 
 
 def seal() -> None:
     require_frozen_rules()
     cfg = load_config()
+    _refuse_late_seal(cfg)
+    _log_opening("seal")
     market = load_market(cfg, unlock=True)
     result = run_backtest(market, compute_signals(market, cfg), cfg, cfg["splits"]["train"][0], None)
     sealed = make_seal(market, result, cfg)
     path = SEALED / f"after_{sealed['uses_prices_up_to']}.json"
     if path.exists():
         sys.exit(f"Stop: {path} already exists. A seal is written once.")
+    _refuse_late_seal(cfg)      # again, in case the close passed while this ran
     _write_json(path, sealed)
     _show(str(path), sealed)
+
+
+def _refuse_late_seal(cfg: dict) -> None:
+    settles_at = cfg["seal"]["settles_at"]
+    if has_settled(settles_at, datetime.now(timezone.utc)):
+        sys.exit(f"Stop: the close at {settles_at} has passed, so this would not be sealed in advance.")
 
 
 def run_settle(close: float | None) -> None:
     path = max(SEALED.glob("after_*.json"))
     sealed = json.loads(path.read_text())
-    day = datetime.now().date().isoformat()
+    if not has_settled(sealed["settles_at"], datetime.now(timezone.utc)):
+        sys.exit(f"Stop: this seal settles at {sealed['settles_at']}. Try again after that.")
+    day = sealed["settles_at"][:10]
     if close is None:
         import yfinance as yf
 
-        history = yf.Ticker(sealed["product"]).history(period="5d", auto_adjust=True)["Close"].dropna()
-        day, close = str(history.index[-1].date()), float(history.iloc[-1])
-        if day <= sealed["uses_prices_up_to"]:
-            sys.exit("Stop: no newer close yet. Try again later, or pass --close.")
+        history = yf.Ticker(sealed["product"]).history(start=sealed["uses_prices_up_to"], auto_adjust=True)["Close"].dropna()
+        found = first_close_after(history, sealed["uses_prices_up_to"])
+        if found is None or found[0] != day:
+            sys.exit(f"Stop: Yahoo's first close after the seal is not from {day}. Try again later, or pass --close.")
+        close = found[1]
     _write_json(path, settle(sealed, day, close))
     _show(str(path), json.loads(path.read_text())["outcome"])
 
@@ -141,7 +163,7 @@ def _by_label(equity: pd.Series, freq: str, label: str) -> dict:
 
 
 def _log_trial(split: str, out: dict) -> None:
-    """Log each run for the deflated Sharpe ratio. About a dozen versions tried in planning are not in this list."""
+    """Log each run, so tries can be counted. About a dozen versions tried in planning are not in this list."""
     path = RESULTS / "trials.csv"
     new = not path.exists()
     with open(path, "a", newline="", encoding="utf-8") as f:
@@ -149,14 +171,6 @@ def _log_trial(split: str, out: dict) -> None:
         if new:
             row.writerow(["time", "split", "settings", "sharpe", "yearly_return", "worst_fall"])
         row.writerow([_now(), split, out["settings"], out["rules"]["sharpe"], out["rules"]["yearly_return"], out["rules"]["worst_fall"]])
-
-
-def _trial_sharpes() -> list[float]:
-    path = RESULTS / "trials.csv"
-    if not path.exists():
-        return []
-    runs = pd.read_csv(path).query("split == 'train'").drop_duplicates("settings", keep="last")
-    return runs.sharpe.tolist()
 
 
 def _git(*args: str) -> subprocess.CompletedProcess:

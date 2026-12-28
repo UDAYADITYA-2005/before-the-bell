@@ -43,6 +43,9 @@ costs:
   per_side: 0.0010            # brokerage, taxes and slippage, each way
 cash_rate: 0.055              # yearly interest on money that is not invested
 
+seal:
+  settles_at: "2026-12-28T15:30:00+05:30"   # the close that settles the sealed decision. 25 December was an NSE holiday
+
 evidence:
   luck_runs: 2000
   seed: 7

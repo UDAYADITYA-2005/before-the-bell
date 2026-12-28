@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import copy
 import math
-from statistics import NormalDist
 
 import numpy as np
 import pandas as pd
@@ -99,12 +98,8 @@ def cost_stress(market: Market, cfg: dict, start: str, end: str) -> pd.DataFrame
 
 def crash_grid(country_markets: dict[str, Market], cfg: dict) -> pd.DataFrame:
     """The same frozen rules, all five factors, in ten other countries and every crash since 2000."""
-    changed = copy.deepcopy(cfg)
-    changed["cash_rate"] = cfg["evidence"]["country_cash_rate"]
     rows = []
-    for country, market in country_markets.items():
-        result = _run(market, changed, None, None)
-        rival = equal_exposure(market, result, changed)
+    for country, result, rival in _country_runs(country_markets, cfg):
         for crash, (start, end) in cfg["evidence"]["crashes"].items():
             ours, theirs = _window(result.equity, start, end), _window(rival, start, end)
             if ours is not None:
@@ -112,15 +107,19 @@ def crash_grid(country_markets: dict[str, Market], cfg: dict) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def deflated_sharpe(equity: pd.Series, trial_sharpes: list[float], cfg: dict) -> dict:
-    """Adjust the Sharpe ratio for logged tries (Bailey, Lopez de Prado 2014). Planning versions are missing, so `chance_real` is too high."""
-    r = equity.pct_change().dropna() - cfg["cash_rate"] / DAYS
-    daily, n = r.mean() / r.std(), max(len(trial_sharpes), 1)
-    normal, spread = NormalDist(), np.std(trial_sharpes, ddof=1) / math.sqrt(DAYS) if n > 1 else 0.0
-    luck = spread * ((1 - np.euler_gamma) * normal.inv_cdf(1 - 1 / n) + np.euler_gamma * normal.inv_cdf(1 - 1 / (n * math.e))) if n > 1 else 0.0
-    error = math.sqrt(1 - r.skew() * daily + (r.kurt() + 2) / 4 * daily**2)
-    return {"trials": n, "sharpe": float(daily * math.sqrt(DAYS)), "sharpe_from_luck": float(luck * math.sqrt(DAYS)),
-            "chance_real": float(normal.cdf((daily - luck) * math.sqrt(len(r) - 1) / error))}
+def country_falls(country_markets: dict[str, Market], cfg: dict) -> pd.DataFrame:
+    """Worst fall over each country's whole history. The crash table alone hides the countries where the rules did worse."""
+    return pd.DataFrame([{"country": country, "rules": summary(result.equity, cfg)["worst_fall"], "equal": summary(rival, cfg)["worst_fall"]}
+                         for country, result, rival in _country_runs(country_markets, cfg)])
+
+
+def _country_runs(country_markets: dict[str, Market], cfg: dict):
+    """The same rules and the same fair rival in each country, with that test's own cash rate."""
+    changed = copy.deepcopy(cfg)
+    changed["cash_rate"] = cfg["evidence"]["country_cash_rate"]
+    for country, market in country_markets.items():
+        result = _run(market, changed, None, None)
+        yield country, result, equal_exposure(market, result, changed)
 
 
 def _run(market: Market, cfg: dict, start, end) -> Result:

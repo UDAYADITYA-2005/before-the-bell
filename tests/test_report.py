@@ -41,6 +41,11 @@ def test_the_page_admits_the_versions_tried_in_planning(results):
     assert "about a dozen versions" in page and "Sharpe" not in page
 
 
+def test_the_crash_table_names_the_countries_that_did_worse(results):
+    page = report.build_report(results).read_text(encoding="utf-8")
+    assert "equal exposure in Japan (−31.1% against −22.2%)." in page and "about 7 events, not 70" in page
+
+
 def test_numbers_come_from_the_files(results):
     path = results / "train.json"
     data = json.loads(path.read_text())

@@ -25,7 +25,7 @@ A five-factor system that decides when NIFTY 50 money should hide, and measures 
 | F11 | Crash table: the same rules in 10 other countries and up to 7 crashes | Should | Backtest quality, stands out |
 | F12 | Luck test and cost stress test | Should | Backtest quality |
 | F13 | Sealed decision: publish the order before the close that settles it | Should | Demo |
-| F14 | Deflated Sharpe ratio. Counts logged `train` runs only, so the report doesn't quote it | Should | Backtest quality |
+| F14 | Deflated Sharpe ratio. **Left out:** it needs the result of every version we tried, and about a dozen planning versions were never logged. Counting only logged runs gave a misleading 95% | Left out | None |
 
 **Left out on purpose:** machine learning, automatic tuning, short selling, options, a live server, more than one product. Each adds risk or time and earns nothing in the scoring.
 
@@ -79,7 +79,7 @@ Decide after the close of day *t*. Trade at the close of day *t + 1*.
 - `load_market(cfg, unlock=False) -> Market` cuts every series at the end of the check years. With `unlock=True` it stops at the end of the unseen years.
 - `load_countries(cfg) -> dict[str, Market]` gives one Market per country fund, with `^VIX` as fear, cut at the end of the check years.
 - `quality_report(cfg) -> dict` compares the repaired fund's daily moves with the index, counts days more than 5 points apart and lists every corrected price.
-- `repair_fund(fund, index, cfg) -> (Series, list[str])` applies one price rule to every year. It compares each day's fund / index ratio with the median of the last `window` good ratios, using earlier days only. A close within `limit` is kept. A close that fits after multiplying by 10 or 0.1 is rescaled. Any other close is dropped. A day with no index value to compare is kept as it is. More than `max_dropped` drops raises `ValueError`. Settings are in `data.price_check`: 20 days, 10% and 5.
+- `repair_fund(fund, index, cfg) -> (Series, list[str])` applies one price rule to every year. It compares each day's fund / index ratio with the median of the last `window` good ratios, using earlier days only. A close within `limit` is kept. A close that fits after multiplying by 10 or 0.1 is rescaled. Any other close is dropped. A day with no index value is compared with the last earlier index value. More than `max_dropped` drops raises `ValueError`. Settings are in `data.price_check`: 20 days, 10% and 5.
 - `price_corrections(cfg, unlock=False) -> list[str]` lists every close that was rescaled or dropped, so each backtest result can show them. `load_market` returns the repaired fund; `data/raw/` stays as downloaded.
 - File names: `product`, `index`, `fear`, `world`, `country_fear`, and `country_<Name>` with spaces as underscores. The folder is the module constant `RAW`.
 
@@ -114,14 +114,14 @@ The reason names every factor, which way it voted and its reading.
 - `run_backtest(market, signals, cfg, start=None, end=None) -> Result`. Each day, in this order:
   1. Add interest to cash.
   2. Carry out yesterday's order at today's close. Whole units, cost on both sides.
-  3. Check limits: total loss first, then the stop. Either one sells at the next close and starts the cooling-off period.
+  3. Check limits: total loss first, then the stop. Either one sells at the next close and starts the cooling-off period. A total loss hit also resets the highest point to that day's value.
   4. Otherwise decide from the votes, for tomorrow's close.
 - Size is set at entry and not changed during the trade.
 - `trades` columns: `entry_date, entry_price, exit_date, exit_price, units, pnl, return_on_account, exit_reason` (`votes`, `stop` or `total loss limit`).
 
 ### 4.6 `btb/metrics.py`
 
-- `summary(equity, cfg)`: `start, end, total_return, yearly_return, volatility, sharpe, worst_fall, worst_fall_date`. Sharpe is measured over the cash rate.
+- `summary(equity, cfg)`: `start, end, total_return, yearly_return, volatility, sharpe, worst_fall, worst_fall_date`. Years are calendar days divided by 365.25. Sharpe is measured over the cash rate.
 - `by_period(equity, freq)`: returns by year (`YE`) or month (`ME`), including the first partial one.
 - `trade_stats(result)`: `trades, win_rate, average_win, average_loss, time_invested`.
 - `against_targets(result, cfg)`: months hit, worst trade against its limit, worst fall against its limit. A broken limit is reported as broken.
@@ -129,17 +129,19 @@ The reason names every factor, which way it voted and its reading.
 ### 4.7 `btb/evidence.py`
 
 - `equal_exposure(market, result, cfg)`: the fair rival. Same average amount invested every day, no timing.
-- `hold_everything(market, result, cfg)`.
+- `hold_everything(market, result, cfg)`. Neither rival pays trading costs, which slightly favours them.
 - `insurance_price(...)`: `average_invested, yearly_cost, worst_fall_rules, worst_fall_equal, fall_avoided`.
-- `luck_test(...)`: slide our positions to 2,000 random dates and report how often we beat them.
+- `luck_test(...)`: slide our positions in time by 2,000 random shifts, some of them repeated, and report how often we beat them.
 - `drop_one(market, cfg, start, end)`: one row per factor, with a 95% range and a verdict: `helped`, `hurt` or `can't tell`.
 - `cost_stress(market, cfg, start, end)`.
 - `crash_grid(country_markets, cfg)`: `country, crash, rules, equal, saved`. Skips crashes a fund has no data for.
-- `deflated_sharpe(equity, trial_sharpes, cfg)`: `trials, sharpe, sharpe_from_luck, chance_real`. It misses about a dozen versions tried in planning, so `chance_real` is too high and must not be quoted.
+- `country_falls(country_markets, cfg)`: `country, rules, equal`. Worst fall over each country's whole history to 2023.
 
 ### 4.8 `btb/seal.py`
 
-- `make_seal(market, result, cfg) -> dict` with the newest decision, the order for the next close, the share invested now, the settings fingerprint and a SHA-256.
+- `make_seal(market, result, cfg) -> dict` with the newest decision, the order for the next close, the share invested now, the settings fingerprint, the time it settles and a SHA-256.
+- `has_settled(settles_at, now) -> bool`: true from the settling close onward. The time is `seal.settles_at` in `config.yaml`, set by hand because weekdays don't show NSE holidays.
+- `first_close_after(closes, day)`: the first close after the sealed date, even if later ones exist.
 - `is_intact(seal) -> bool`, and `settle(seal, next_day, next_close) -> dict`, which adds an `outcome` and never touches the sealed part.
 
 ### 4.9 `run.py`
@@ -149,8 +151,9 @@ The reason names every factor, which way it voted and its reading.
 | `fetch` | Download and check | `data/` |
 | `train`, `check` | Backtest those years, log the try | `results/<split>.json`, `_equity.csv`, `_trades.csv`, `_decisions.csv`, `trials.csv` |
 | `evidence` | All of 4.7 on 2012 to 2023 | `results/evidence.json`, `crash_grid.csv` |
-| `final` | Open the unseen years. Refuses unless the git tag `rules-frozen` exists and the rules match it. Counts every opening | `results/unseen.json` and CSVs, `unseen_log.json` |
-| `seal`, `settle` | Publish today's decision (same tag check as `final`), then add what happened | `sealed/` |
+| `final` | Open the unseen years. Refuses unless the git tag `rules-frozen` exists and the rules, results code and `data/raw` match it. Logs every opening | `results/unseen.json` and CSVs, `unseen_log.json` |
+| `seal` | Publish the newest decision. Same tag check and opening log as `final`. Refuses at or after `settles_at` | `sealed/`, `unseen_log.json` |
+| `settle` | Add what happened, from the first close after the sealed date. Refuses before `settles_at` | `sealed/` |
 | `report` | Build the page | `results/report.html` |
 
 ### 4.10 `btb/report.py`
@@ -163,7 +166,7 @@ Order of the page:
 3. Required numbers: profit by year, win rate, largest drawdown, results against each target and limit.
 4. One real decision with its five votes and reason. Then one that lost money.
 5. The five factors, each with its verdict.
-6. The crash table, coloured by points saved.
+6. The crash table, coloured by points saved. Beside it, the countries where the whole history was worse.
 7. Luck test, how many versions were tried in planning, cost stress.
 8. The sealed decision and its outcome.
 9. What didn't work, and what we left out.
@@ -177,7 +180,7 @@ If the unseen years haven't been opened, the page says so. It never invents a nu
 - About a dozen earlier versions of the rules were tested on 2012 to 2022 during planning. Only 2024 onward is fresh evidence. Say this on the report and the one page.
 - Nobody runs, prints or plots 2024 to 2026 before the tag `rules-frozen`.
 - After the tag, the rules don't change. If a bug forces a change, say so on the report.
-- The 70 crash cells are not 70 independent tests. Crashes hit countries together, so they count as about seven events. Say this next to the table.
+- The 67 crash cells are not 67 independent tests. Crashes hit countries together, so they count as about seven events. Say this next to the table.
 - We read other entries' results for 2025 and 2026 before freezing. Say this on the one page.
 
 ---

@@ -12,7 +12,7 @@ DAYS = 252
 
 def summary(equity: pd.Series, cfg: dict) -> dict:
     returns = equity.pct_change().dropna()
-    years = len(returns) / DAYS
+    years = (equity.index[-1] - equity.index[0]).days / 365.25     # the NSE trades about 246 days a year, not 252
     fall = equity / equity.cummax() - 1
     excess = returns - cfg["cash_rate"] / DAYS
     spread = returns.std()

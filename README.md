@@ -15,7 +15,7 @@ python run.py train
 python run.py report             # then open results/report.html
 ```
 
-Prices are already saved in `data/raw`, so this works offline. `python run.py fetch` downloads fresh ones.
+Prices are already saved in `data/raw`, so this works offline. `python run.py fetch` downloads fresh ones. After the rules are frozen, `final` and `seal` refuse to run if the prices have changed.
 
 ## Read next
 

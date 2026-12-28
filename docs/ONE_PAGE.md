@@ -16,10 +16,10 @@
 
 **Targets and limits.** [months hit] of [months] months reached 0.75%. The worst trade lost [x]% against a 4% plan. The worst fall was [x]% against a 15% limit.
 
-**Does it hold up elsewhere?** In [n] of [n] crashes across ten countries, the same rules lost less than equal exposure. Crashes hit countries together, so that is closer to seven tests than seventy.
+**Does it hold up elsewhere?** In [n] of [n] crashes across ten countries, the same rules lost less than equal exposure. Crashes hit countries together, so that is about 7 events, not 67.
 
-**Limits.** [The two most serious ones, in plain words.]
+**Limits.** About a dozen earlier versions were tested on 2012 to 2022 during planning, so only 2024 onward is fresh evidence. We had also read other entries' results for 2025 and 2026 before freezing the rules. [The two most serious ones, in plain words.]
 
-**What we left out, and why.** Machine learning, because a few hundred trades can't support it. Short selling, because ordinary investors can't normally hold shares short overnight on the NSE. A live server, because it adds risk and no points.
+**What we left out, and why.** Machine learning, because 37 trades can't support it. Short selling, because ordinary investors can't normally hold shares short overnight on the NSE. A live server, because it adds risk and no points.
 
 **AI log.** We used AI for [ ]. It got [ ] wrong. We rejected [ ].

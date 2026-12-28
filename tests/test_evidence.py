@@ -51,7 +51,9 @@ def test_the_crash_table_covers_only_crashes_we_have_data_for(market, cfg):
     assert (grid.saved - (grid.rules - grid.equal)).abs().max() < 1e-12
 
 
-def test_more_tries_make_us_less_sure(result, cfg):
-    few = evidence.deflated_sharpe(result.equity, [0.2, 0.4], cfg)
-    many = evidence.deflated_sharpe(result.equity, [0.2, 0.4] * 25, cfg)
-    assert many["chance_real"] < few["chance_real"]
+def test_country_falls_cover_the_whole_history(market, cfg):
+    row = evidence.country_falls({"Testland": market}, cfg).iloc[0]
+    changed = cfg | {"cash_rate": cfg["evidence"]["country_cash_rate"]}
+    result = engine.run_backtest(market, factors.compute_signals(market, changed), changed)
+    assert row.rules == pytest.approx((result.equity / result.equity.cummax() - 1).min())
+    assert row.equal < 0

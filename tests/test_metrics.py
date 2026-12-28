@@ -16,6 +16,11 @@ def test_worst_fall_is_measured_from_the_highest_point(cfg):
     assert s["total_return"] == pytest.approx(0.10)
 
 
+def test_a_year_is_a_calendar_year(cfg):
+    four_years = pd.Series([100, 146.41], index=pd.to_datetime(["2020-01-01", "2024-01-01"]))
+    assert metrics.summary(four_years, cfg)["yearly_return"] == pytest.approx(0.10)
+
+
 def test_periods_multiply_back_to_the_total():
     equity = account([100 + i * 0.1 for i in range(600)])
     for freq in ("ME", "YE"):
