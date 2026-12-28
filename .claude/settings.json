@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m pytest *)",
+      "Bash(python run.py fetch)",
+      "Bash(python run.py train)",
+      "Bash(python run.py check)",
+      "Bash(python run.py evidence)",
+      "Bash(python run.py report)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(python run.py seal)"
+    ],
+    "deny": [
+      "Bash(python run.py final *)",
+      "Bash(git tag *)",
+      "Bash(git push --force *)",
+      "Bash(git reset --hard *)"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+# Rules, written before any real result
+
+Commit this file before you run `python run.py train`. It shows judges that the rules came first.
+
+## What we trade
+
+NIFTYBEES on the NSE, buy or stay out. No short selling and no borrowing. Money that isn't invested earns 5.5% a year.
+
+## When we act
+
+- **BUY** when at least two more factors vote for than against.
+- **SELL** when the votes are level or against us.
+- **HOLD** or **STAY OUT** in between.
+- Decide after today's close. Trade at tomorrow's close.
+
+## How much we invest
+
+The smaller of these two, fixed when we enter:
+
+- 12% divided by the market's recent yearly volatility
+- 4% planned loss divided by the 6% stop, so about two thirds of the account
+
+## Limits and target
+
+| | Rule |
+|---|---|
+| Loss on one trade | Planned at 4% of the account. Leave if the close is 6% below entry, then stay out for 20 trading days |
+| Total loss | Sell if the account is 15% below its highest point, then stay out for 20 trading days |
+| Monthly target | 0.75% |
+
+**Why 4% and not the usual 1%?** This is one fund holding 50 companies, not one share. Risking 1% leaves most of the money in cash, and then no target is reachable.
+
+## Years
+
+| | Years | Used for |
+|---|---|---|
+| Training | 2012 to 2021 | Building and fixing |
+| Check | 2022 to 2023 | One look before we freeze |
+| Unseen | 2024 to 24 December 2026 | Opened once, after the tag `rules-frozen` |
+
+## What would prove us right or wrong
+
+We claim crash insurance, not extra profit. Decided in advance:
+
+- **Holds up** if, in the unseen years, our worst fall is smaller than equal exposure's, and the yearly cost is under 3 points.
+- **Fails** if our worst fall is larger than equal exposure's. We'll say so in the first paragraph.
+- **In other countries**, it holds up if the rules lost less than equal exposure on average in at least 4 of the 7 crashes.
+
+## What we already knew
+
+- Everyone knows about the 2008 and 2020 crashes, so they can't count as surprises.
+- We had read other entrants' published results for 2025 and 2026 before writing this.

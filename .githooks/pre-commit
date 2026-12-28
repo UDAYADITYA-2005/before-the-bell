@@ -1,0 +1,3 @@
+#!/bin/sh
+# Stops a commit when a test fails. Turn on with: git config core.hooksPath .githooks
+python -m pytest -q || { echo "Commit stopped: fix the failing test first."; exit 1; }

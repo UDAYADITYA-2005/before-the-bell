@@ -1,0 +1,58 @@
+# Every number the system uses lives here. Code must not hard-code any of them.
+# After the git tag `rules-frozen` exists, do not change this file.
+
+product:
+  ticker: NIFTYBEES.NS        # the NIFTY 50 fund we trade, on the NSE
+  index: ^NSEI                # only used to check the fund's prices
+capital: 1000000              # rupees, simulated
+
+data:
+  start: "2010-06-01"         # leaves time for the 200-day average before training starts
+  fear: ^INDIAVIX
+  world: ^GSPC
+  countries: {Japan: EWJ, Germany: EWG, UK: EWU, Australia: EWA, Canada: EWC, Hong Kong: EWH, Mexico: EWW, Brazil: EWZ, South Korea: EWY, Taiwan: EWT}
+  countries_start: "1996-04-01"
+
+splits:                       # decided before any result was seen
+  train:  ["2012-01-01", "2021-12-31"]
+  check:  ["2022-01-01", "2023-12-31"]
+  unseen: ["2024-01-01", "2026-12-24"]
+
+factors:                      # set enabled: false to switch one off
+  trend:     {enabled: true, window: 200}
+  momentum:  {enabled: true, window: 126, skip: 5}
+  fear:      {enabled: true, window: 252, calm_below: 0.60, alarm_above: 0.85}
+  world:     {enabled: true, window: 100}
+  contagion: {enabled: true, window: 200, calm_below: 0.40, alarm_above: 0.60}   # our own
+
+decision:                     # net votes = votes for minus votes against
+  buy_votes: 2                # BUY when net votes are at least this
+  sell_votes: 0               # SELL when net votes fall to this or lower
+
+risk:
+  target_vol: 0.12            # yearly volatility we are willing to carry
+  vol_window: 20
+  stop: 0.06                  # leave if the close is 6% below entry
+  max_loss_per_trade: 0.04    # planned loss, as a share of the account
+  max_total_loss: 0.15        # from the account's highest point
+  cooldown_days: 20           # days out of the market after that limit is hit
+  monthly_target: 0.0075
+
+costs:
+  per_side: 0.0010            # brokerage, taxes and slippage, each way
+cash_rate: 0.055              # yearly interest on money that is not invested
+
+evidence:
+  luck_runs: 2000
+  seed: 7
+  cost_levels: [0.0, 0.0005, 0.0010, 0.0020, 0.0030]
+  country_fear: ^VIX
+  country_cash_rate: 0.02
+  crashes:                    # S&P 500 peak to trough
+    "2000-02": ["2000-03-24", "2002-10-09"]
+    "2008":    ["2007-10-09", "2009-03-09"]
+    "2011":    ["2011-04-29", "2011-10-03"]
+    "2015-16": ["2015-05-21", "2016-02-11"]
+    "2018":    ["2018-09-20", "2018-12-24"]
+    "2020":    ["2020-02-19", "2020-03-23"]
+    "2022":    ["2022-01-03", "2022-10-12"]
