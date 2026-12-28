@@ -1,0 +1,95 @@
+{
+  "downloaded_at": "2026-12-28T05:39:27+00:00",
+  "files": {
+    "country_Australia": {
+      "rows": 7734,
+      "first": "1996-04-01",
+      "last": "2026-12-24",
+      "sha256": "8d9a3ecdba87d78b"
+    },
+    "country_Brazil": {
+      "rows": 6652,
+      "first": "2000-07-14",
+      "last": "2026-12-24",
+      "sha256": "8c4bf97b5bfa203a"
+    },
+    "country_Canada": {
+      "rows": 7734,
+      "first": "1996-04-01",
+      "last": "2026-12-24",
+      "sha256": "9f79ecdd64e0b094"
+    },
+    "country_fear": {
+      "rows": 7737,
+      "first": "1996-04-01",
+      "last": "2026-12-24",
+      "sha256": "35c07de9dfd4abf1"
+    },
+    "country_Germany": {
+      "rows": 7734,
+      "first": "1996-04-01",
+      "last": "2026-12-24",
+      "sha256": "1672ec615260c4d3"
+    },
+    "country_Hong_Kong": {
+      "rows": 7734,
+      "first": "1996-04-01",
+      "last": "2026-12-24",
+      "sha256": "577f15c8eba3bfe3"
+    },
+    "country_Japan": {
+      "rows": 7734,
+      "first": "1996-04-01",
+      "last": "2026-12-24",
+      "sha256": "acda461536fef702"
+    },
+    "country_Mexico": {
+      "rows": 7734,
+      "first": "1996-04-01",
+      "last": "2026-12-24",
+      "sha256": "3a4ab97cb169f3f1"
+    },
+    "country_South_Korea": {
+      "rows": 6695,
+      "first": "2000-05-12",
+      "last": "2026-12-24",
+      "sha256": "fecfdb86da546f74"
+    },
+    "country_Taiwan": {
+      "rows": 6666,
+      "first": "2000-06-23",
+      "last": "2026-12-24",
+      "sha256": "43b798204aa8e3f0"
+    },
+    "country_UK": {
+      "rows": 7734,
+      "first": "1996-04-01",
+      "last": "2026-12-24",
+      "sha256": "794ad341b8f2ebb1"
+    },
+    "fear": {
+      "rows": 4070,
+      "first": "2010-06-01",
+      "last": "2026-12-28",
+      "sha256": "bf00ad66bfc74443"
+    },
+    "index": {
+      "rows": 4071,
+      "first": "2010-06-01",
+      "last": "2026-12-28",
+      "sha256": "f267722a8feb5660"
+    },
+    "product": {
+      "rows": 4088,
+      "first": "2010-06-01",
+      "last": "2026-12-28",
+      "sha256": "21893815b72d8161"
+    },
+    "world": {
+      "rows": 7734,
+      "first": "1996-04-01",
+      "last": "2026-12-24",
+      "sha256": "d10317be653eecd8"
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "insurance": {
+    "average_invested": 0.4873447966145837,
+    "yearly_cost": 0.011267920464909542,
+    "worst_fall_rules": -0.0924335920458067,
+    "worst_fall_equal": -0.1899822674310392,
+    "fall_avoided": 0.09754867538523249
+  },
+  "luck": {
+    "runs": 2000,
+    "return_beats": 0.3695,
+    "worst_fall_beats": 0.9835,
+    "typical_random_fall": -0.2534954517520859
+  },
+  "drop_one": [
+    {
+      "factor": "trend",
+      "return_with": 0.0924052819248995,
+      "return_without": 0.08612672184224435,
+      "fall_with": -0.0924335920458067,
+      "fall_without": -0.11171852289368811,
+      "gap_low": -0.013330435733753384,
+      "gap_high": 0.024394941303666654,
+      "verdict": "can't tell"
+    },
+    {
+      "factor": "momentum",
+      "return_with": 0.0924052819248995,
+      "return_without": 0.07795728454937989,
+      "fall_with": -0.0924335920458067,
+      "fall_without": -0.10836505359980941,
+      "gap_low": -0.007047196797375531,
+      "gap_high": 0.03197433600049082,
+      "verdict": "can't tell"
+    },
+    {
+      "factor": "fear",
+      "return_with": 0.0924052819248995,
+      "return_without": 0.07759715504475095,
+      "fall_with": -0.0924335920458067,
+      "fall_without": -0.11746550585494575,
+      "gap_low": -0.0014105658872426183,
+      "gap_high": 0.02963725642591478,
+      "verdict": "can't tell"
+    },
+    {
+      "factor": "world",
+      "return_with": 0.0924052819248995,
+      "return_without": 0.09096307258479341,
+      "fall_with": -0.0924335920458067,
+      "fall_without": -0.09752861862326101,
+      "gap_low": -0.016024959194506323,
+      "gap_high": 0.01915209019455694,
+      "verdict": "can't tell"
+    },
+    {
+      "factor": "contagion",
+      "return_with": 0.0924052819248995,
+      "return_without": 0.08936272554329272,
+      "fall_with": -0.0924335920458067,
+      "fall_without": -0.10787687905506438,
+      "gap_low": -0.010210457473047546,
+      "gap_high": 0.01608760576050514,
+      "verdict": "can't tell"
+    }
+  ],
+  "costs": [
+    {
+      "cost_per_side": 0.0,
+      "yearly_return": 0.09700313199229704,
+      "worst_fall": -0.08456778384160712
+    },
+    {
+      "cost_per_side": 0.0005,
+      "yearly_return": 0.09470341302882823,
+      "worst_fall": -0.08850902828778318
+    },
+    {
+      "cost_per_side": 0.001,
+      "yearly_return": 0.0924052819248995,
+      "worst_fall": -0.0924335920458067
+    },
+    {
+      "cost_per_side": 0.002,
+      "yearly_return": 0.08783019677890591,
+      "worst_fall": -0.10022195123673505
+    },
+    {
+      "cost_per_side": 0.003,
+      "yearly_return": 0.08327562427690016,
+      "worst_fall": -0.1079398119093602
+    }
+  ],
+  "deflated_sharpe": {
+    "trials": 1,
+    "sharpe": 0.4949795964732292,
+    "sharpe_from_luck": 0.0,
+    "chance_real": 0.9548829944421835
+  },
+  "crash_cells": 67,
+  "crash_cells_saved": 61,
+  "crash_average_saved": 0.07395487692920194
+}
