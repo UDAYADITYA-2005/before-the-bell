@@ -62,7 +62,7 @@ We claim crash insurance, not extra profit. Decided before the unseen years were
 
 ## What we already knew
 
-- During planning, Claude tested about a dozen earlier versions of these rules on 2012 to 2022 prices, with different stops, loss limits and vote thresholds. No version was run on 2024 or later.
+- During planning, about a dozen earlier versions of these rules were tested on 2012 to 2022 prices, with different stops, loss limits and vote thresholds. No version was run on 2024 or later.
 - So the training and check years can't prove the rules work. Only 2024 onward is fresh evidence.
 - Everyone knows about the 2008 and 2020 crashes, so they can't count as surprises.
 - We had read other entrants' published results for 2025 and 2026 before writing these rules.
