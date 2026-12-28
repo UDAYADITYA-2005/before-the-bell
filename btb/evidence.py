@@ -113,7 +113,7 @@ def crash_grid(country_markets: dict[str, Market], cfg: dict) -> pd.DataFrame:
 
 
 def deflated_sharpe(equity: pd.Series, trial_sharpes: list[float], cfg: dict) -> dict:
-    """Chance that the Sharpe ratio is real once you count every version we tried (Bailey, Lopez de Prado 2014)."""
+    """Adjust the Sharpe ratio for logged tries (Bailey, Lopez de Prado 2014). Planning versions are missing, so `chance_real` is too high."""
     r = equity.pct_change().dropna() - cfg["cash_rate"] / DAYS
     daily, n = r.mean() / r.std(), max(len(trial_sharpes), 1)
     normal, spread = NormalDist(), np.std(trial_sharpes, ddof=1) / math.sqrt(DAYS) if n > 1 else 0.0

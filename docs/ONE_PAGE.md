@@ -20,6 +20,6 @@
 
 **Limits.** [The two most serious ones, in plain words.]
 
-**What we left out, and why.** Machine learning and tuning, because a few hundred trades can't support them. Short selling, because ordinary investors can't normally hold shares short overnight on the NSE. A live server, because it adds risk and no points.
+**What we left out, and why.** Machine learning, because a few hundred trades can't support it. Short selling, because ordinary investors can't normally hold shares short overnight on the NSE. A live server, because it adds risk and no points.
 
 **AI log.** We used AI for [ ]. It got [ ] wrong. We rejected [ ].

@@ -14,7 +14,7 @@ data:
   countries_start: "1996-04-01"
   price_check: {window: 20, limit: 0.10, max_dropped: 5}   # a close over 10% away from its usual share of the index is bad. Real gaps reached 6.7% in March 2020
 
-splits:                       # decided before any result was seen
+splits:                       # not chosen blind: planning tested earlier versions on 2012 to 2022. Only 2024 onward is fresh
   train:  ["2012-01-01", "2021-12-31"]
   check:  ["2022-01-01", "2023-12-31"]
   unseen: ["2024-01-01", "2026-12-24"]

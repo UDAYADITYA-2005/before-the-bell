@@ -1,6 +1,6 @@
-# Rules, written before any real result
+# Rules, frozen before the unseen years were opened
 
-Commit this file before you run `python run.py train`. It shows judges that the rules came first.
+These rules were not written blind. Earlier versions were tested on 2012 to 2022 prices during planning. See "What we already knew".
 
 ## What we trade
 
@@ -40,19 +40,19 @@ The fund copies the NIFTY 50, so its price divided by the index barely moves. On
 - Anything else: drop that day's price.
 - If more than 5 prices are dropped, stop. The download itself is broken.
 
-The downloaded files are never changed, and every correction is listed in the results. The limit is 10% because a real price was 6.7% away on 18 March 2020. We set this rule after the first data check found bad prices, and before the first `train` run.
+The downloaded files are never changed, and every correction is listed in the results. The limit is 10% because a real price was 6.7% away on 18 March 2020. We set this rule after the first data check found bad prices, and before the first `train` run in this repo. The planning tests came earlier.
 
 ## Years
 
 | | Years | Used for |
 |---|---|---|
 | Training | 2012 to 2021 | Building and fixing |
-| Check | 2022 to 2023 | One look before we freeze |
+| Check | 2022 to 2023 | A check before we freeze. Not fresh, because planning had already used 2022 |
 | Unseen | 2024 to 24 December 2026 | Opened once, after the tag `rules-frozen` |
 
 ## What would prove us right or wrong
 
-We claim crash insurance, not extra profit. Decided in advance:
+We claim crash insurance, not extra profit. Decided before the unseen years were opened, but after the planning tests:
 
 - **Holds up** if, in the unseen years, our worst fall is smaller than equal exposure's, and the yearly cost is under 3 points.
 - **Fails** if our worst fall is larger than equal exposure's. We'll say so in the first paragraph.
@@ -60,5 +60,7 @@ We claim crash insurance, not extra profit. Decided in advance:
 
 ## What we already knew
 
+- During planning, Claude tested about a dozen earlier versions of these rules on 2012 to 2022 prices, with different stops, loss limits and vote thresholds. No version was run on 2024 or later.
+- So the training and check years can't prove the rules work. Only 2024 onward is fresh evidence.
 - Everyone knows about the 2008 and 2020 crashes, so they can't count as surprises.
-- We had read other entrants' published results for 2025 and 2026 before writing this.
+- We had read other entrants' published results for 2025 and 2026 before writing these rules.

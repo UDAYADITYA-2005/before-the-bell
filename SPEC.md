@@ -25,9 +25,9 @@ A five-factor system that decides when NIFTY 50 money should hide, and measures 
 | F11 | Crash table: the same rules in 10 other countries and up to 7 crashes | Should | Backtest quality, stands out |
 | F12 | Luck test and cost stress test | Should | Backtest quality |
 | F13 | Sealed decision: publish the order before the close that settles it | Should | Demo |
-| F14 | Deflated Sharpe ratio, counting every version we tried | Should | Backtest quality |
+| F14 | Deflated Sharpe ratio. Counts logged `train` runs only, so the report doesn't quote it | Should | Backtest quality |
 
-**Left out on purpose:** machine learning, tuning, short selling, options, a live server, more than one product. Each adds risk or time and earns nothing in the scoring.
+**Left out on purpose:** machine learning, automatic tuning, short selling, options, a live server, more than one product. Each adds risk or time and earns nothing in the scoring.
 
 ---
 
@@ -135,7 +135,7 @@ The reason names every factor, which way it voted and its reading.
 - `drop_one(market, cfg, start, end)`: one row per factor, with a 95% range and a verdict: `helped`, `hurt` or `can't tell`.
 - `cost_stress(market, cfg, start, end)`.
 - `crash_grid(country_markets, cfg)`: `country, crash, rules, equal, saved`. Skips crashes a fund has no data for.
-- `deflated_sharpe(equity, trial_sharpes, cfg)`: `trials, sharpe, sharpe_from_luck, chance_real`.
+- `deflated_sharpe(equity, trial_sharpes, cfg)`: `trials, sharpe, sharpe_from_luck, chance_real`. It misses about a dozen versions tried in planning, so `chance_real` is too high and must not be quoted.
 
 ### 4.8 `btb/seal.py`
 
@@ -164,7 +164,7 @@ Order of the page:
 4. One real decision with its five votes and reason. Then one that lost money.
 5. The five factors, each with its verdict.
 6. The crash table, coloured by points saved.
-7. Luck test, cost stress, deflated Sharpe.
+7. Luck test, how many versions were tried in planning, cost stress.
 8. The sealed decision and its outcome.
 9. What didn't work, and what we left out.
 
@@ -174,6 +174,7 @@ If the unseen years haven't been opened, the page says so. It never invents a nu
 
 ## 5. Honesty rules
 
+- About a dozen earlier versions of the rules were tested on 2012 to 2022 during planning. Only 2024 onward is fresh evidence. Say this on the report and the one page.
 - Nobody runs, prints or plots 2024 to 2026 before the tag `rules-frozen`.
 - After the tag, the rules don't change. If a bug forces a change, say so on the report.
 - The 70 crash cells are not 70 independent tests. Crashes hit countries together, so they count as about seven events. Say this next to the table.

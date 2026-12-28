@@ -128,10 +128,10 @@ def _crashes(folder: Path) -> str:
 
 
 def _doubts(e: dict) -> str:
-    luck, d = e["luck"], e["deflated_sharpe"]
+    luck = e["luck"]
     costs = "".join(f"<tr><th>{c['cost_per_side'] * 100:.2f}% a side</th><td class=num>{_pct(c['yearly_return'])}</td><td class=num>{_pct(c['worst_fall'])}</td></tr>" for c in e["costs"])
     return _section("Is it luck?", f"<p>We slid our own positions to {luck['runs']:,} random dates. Ours had a smaller drawdown than {_pct(luck['worst_fall_beats'], 0)} of them, and a better return than {_pct(luck['return_beats'], 0)}.</p>"
-                    f"<p>We tried {d['trials']} version{'s' if d['trials'] != 1 else ''} of the rules. After counting them, the chance that the Sharpe ratio is real is {_pct(d['chance_real'], 0)}.</p>"
+                    "<p>We tried about a dozen versions of the rules in planning, on 2012 to 2022 prices. Good results in those years may be partly luck. Only 2024 onward is fresh evidence.</p>"
                     f"<h3>If trading costs were different</h3><table><tr><th>Trading costs</th><th class=num>Return a year</th><th class=num>Largest drawdown</th></tr>{costs}</table>")
 
 
@@ -148,7 +148,7 @@ def _seal(folder: Path) -> str:
 def _limits() -> str:
     return _section("Limits", "<ul><li>The rules decide from closing prices and trade one day later, so a fast crash can pass a loss limit before we are out.</li>"
                     "<li>Real funds cost more to trade in a panic than the flat cost we assume.</li><li>We had read other entries' results for 2025 and 2026 before we froze the rules.</li>"
-                    "<li>We left out machine learning, tuning and short selling.</li></ul><p class=note>Simulated money only. Not investment advice.</p>")
+                    "<li>We left out machine learning and short selling.</li></ul><p class=note>Simulated money only. Not investment advice.</p>")
 
 
 def _section(title: str, body: str) -> str:

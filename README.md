@@ -20,7 +20,7 @@ Prices are already saved in `data/raw`, so this works offline. `python run.py fe
 ## Read next
 
 - [One page](docs/ONE_PAGE.md): design, limits, what we left out
-- [Rules](RULES.md): written before any result
+- [Rules](RULES.md): frozen before the unseen years were opened, but after planning tests on 2012 to 2022
 - [Spec](SPEC.md): architecture and every module
 - [AI log](AI_LOG.md)
 

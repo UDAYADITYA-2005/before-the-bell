@@ -141,7 +141,7 @@ def _by_label(equity: pd.Series, freq: str, label: str) -> dict:
 
 
 def _log_trial(split: str, out: dict) -> None:
-    """Every run counts as a try. The deflated Sharpe ratio uses this list."""
+    """Log each run for the deflated Sharpe ratio. About a dozen versions tried in planning are not in this list."""
     path = RESULTS / "trials.csv"
     new = not path.exists()
     with open(path, "a", newline="", encoding="utf-8") as f:
